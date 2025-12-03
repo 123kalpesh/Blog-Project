@@ -1,0 +1,46 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Home - My Blog{% endblock %}
+
+{% block content %}
+<h1>All Blog Posts</h1>
+{% if posts %}
+    <div class="post-list">
+        {% for post in posts %}
+            <div class="post-item">
+                <h2><a href="{% url 'blog:post-detail' post.pk %}">{{ post.title }}</a></h2>
+                <div class="post-meta">
+                    By <strong>{{ post.author }}</strong> • {{ post.created_at|date:"F d, Y" }}
+                    {% if post.created_at != post.updated_at %}
+                        <span style="color: #999;">(Updated: {{ post.updated_at|date:"F d, Y" }})</span>
+                    {% endif %}
+                </div>
+                <p style="color: #666; line-height: 1.6;">{{ post.content|truncatewords:30 }}</p>
+                <div class="post-actions">
+                    <a href="{% url 'blog:post-detail' post.pk %}" class="btn-primary">Read More</a>
+                    {% if user.is_authenticated and user == post.author %}
+                        <a href="{% url 'blog:post-update' post.pk %}" class="btn-secondary">Edit</a>
+                        <a href="{% url 'blog:post-delete' post.pk %}" class="btn-danger">Delete</a>
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="card">
+        <div class="text-center">
+            <h2 style="color: #666; margin-bottom: 1rem;">No posts yet!</h2>
+            {% if user.is_authenticated %}
+                <p style="color: #999; margin-bottom: 1.5rem;">Be the first to create a post.</p>
+                <a href="{% url 'blog:post-create' %}" class="btn-primary">Create Your First Post</a>
+            {% else %}
+                <p style="color: #999; margin-bottom: 1.5rem;">Login or register to create posts.</p>
+                <div style="display: flex; gap: 1rem; justify-content: center;">
+                    <a href="{% url 'blog:login' %}" class="btn-secondary">Login</a>
+                    <a href="{% url 'blog:register' %}" class="btn-primary">Register</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+{% endif %}
+{% endblock %}

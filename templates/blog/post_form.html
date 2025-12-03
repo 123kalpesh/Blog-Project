@@ -1,0 +1,37 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}{{ title }} - My Blog{% endblock %}
+
+{% block content %}
+<div style="max-width: 800px; margin: 0 auto;">
+    <h1 class="page-title">{{ title }}</h1>
+    <div class="card">
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="id_title">Title</label>
+                {{ form.title }}
+                {% if form.title.errors %}
+                    <div class="form-errors">{{ form.title.errors }}</div>
+                {% endif %}
+            </div>
+            <div class="form-group">
+                <label for="id_content">Content</label>
+                {{ form.content }}
+                {% if form.content.errors %}
+                    <div class="form-errors">{{ form.content.errors }}</div>
+                {% endif %}
+            </div>
+            <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                <button type="submit" class="btn-primary">Save Post</button>
+                {% if post %}
+                    <a href="{% url 'blog:post-detail' post.pk %}" class="btn-secondary">Cancel</a>
+                {% else %}
+                    <a href="{% url 'blog:home' %}" class="btn-secondary">Cancel</a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
